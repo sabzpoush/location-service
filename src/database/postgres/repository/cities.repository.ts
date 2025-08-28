@@ -3,7 +3,7 @@ import { Injectable } from "@nestjs/common";
 import { City } from "../entity/cities.entity";
 
 @Injectable()
-export class ClubRepository extends Repository<City> {
+export class CityRepository extends Repository<City> {
   constructor(private dataSource: DataSource) {
     super(City, dataSource.createEntityManager());
   }
