@@ -11,7 +11,7 @@ import {
 import { Country } from './country.entity'; // Assuming you have a Country entity
 import { City } from './cities.entity';
 
-@Entity({ name: 'states', schema: 'public' })
+@Entity({ name: 'states' })
 export class State {
   @PrimaryGeneratedColumn({ type: 'bigint' })
   id: number;

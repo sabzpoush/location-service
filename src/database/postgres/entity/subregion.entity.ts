@@ -12,9 +12,9 @@ import {
 import { Region } from './region.entity';
 import { Country } from './country.entity';
 
-@Entity('subregions', { schema: 'public' })
-export class Subregion {
-  @PrimaryGeneratedColumn({ name: 'id' })
+@Entity({ name: 'subregions' })
+export class SubRegion {
+  @PrimaryGeneratedColumn()
   id: number;
 
   @Column({

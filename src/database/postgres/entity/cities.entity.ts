@@ -10,9 +10,9 @@ import {
 import { Country } from './country.entity';
 import { State } from './state.entity';
 
-@Entity({ name: 'cities', schema: 'public' })
+@Entity({ name: 'cities' })
 export class City {
-  @PrimaryGeneratedColumn({ type: 'bigint' })
+  @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ type: 'varchar', length: 255, nullable: false })

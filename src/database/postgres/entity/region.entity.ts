@@ -8,11 +8,11 @@ import {
   OneToMany,
 } from 'typeorm';
 import { Country } from './country.entity'; // Assuming you have a Country entity
-import { Subregion } from './subregion.entity';
+import { SubRegion } from './subregion.entity';
 
-@Entity('regions', { schema: 'public' })
+@Entity({ name: 'regions' })
 export class Region {
-  @PrimaryGeneratedColumn({ name: 'id' })
+  @PrimaryGeneratedColumn()
   id: number;
 
   @Column({
@@ -67,8 +67,8 @@ export class Region {
   wikiDataId: string;
   
   // Relation to Subregions (One Region has Many Subregions)
-  @OneToMany(() => Subregion, (subregion) => subregion.region)
-  subregions: Subregion[];
+  @OneToMany(() => SubRegion, (subregion) => subregion.region)
+  subregions: SubRegion[];
 
   // Relation to Countries (One Region has Many Countries)
   @OneToMany(() => Country, (country) => country.region)

@@ -9,13 +9,13 @@ import {
   OneToMany,
 } from 'typeorm';
 import { Region } from './region.entity';
-import { Subregion } from './subregion.entity';
+import { SubRegion } from './subregion.entity';
 import { State } from './state.entity';
 import { City } from './cities.entity';
 
 @Entity({ name: 'countries' })
 export class Country {
-  @PrimaryGeneratedColumn('increment')
+  @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ type: 'varchar', length: 100 })
@@ -58,9 +58,9 @@ export class Country {
   @JoinColumn({ name: 'region_id' })
   regionRelation: Region;
 
-  @ManyToOne(() => Subregion, (subregion) => subregion.countries, { nullable: true })
+  @ManyToOne(() => SubRegion, (subregion) => subregion.countries, { nullable: true })
   @JoinColumn({ name: 'subregion_id' })
-  subregionRelation: Subregion;
+  subregionRelation: SubRegion;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
   subregion: string;
