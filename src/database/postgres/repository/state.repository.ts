@@ -1,6 +1,6 @@
-import { DataSource, Repository } from "typeorm";
-import { Injectable } from "@nestjs/common";
-import { State } from "../entity/state.entity";
+import { DataSource, Repository } from 'typeorm';
+import { Injectable } from '@nestjs/common';
+import { State } from '../entity/state.entity';
 
 @Injectable()
 export class StateRepository extends Repository<State> {

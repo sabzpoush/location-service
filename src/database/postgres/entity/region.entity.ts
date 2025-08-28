@@ -65,7 +65,7 @@ export class Region {
     comment: 'Rapid API GeoDB Cities',
   })
   wikiDataId: string;
-  
+
   // Relation to Subregions (One Region has Many Subregions)
   @OneToMany(() => SubRegion, (subregion) => subregion.region)
   subregions: SubRegion[];

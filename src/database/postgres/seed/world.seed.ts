@@ -14,7 +14,6 @@ const {
 } = process.env;
 
 async function runSeed() {
-
   const dataSource = new DataSource({
     type: 'postgres',
     username: POSTGRESQL_USERNAME,
@@ -26,16 +25,16 @@ async function runSeed() {
 
   try {
     await dataSource.initialize();
-    
+
     const seedDir = path.join(process.cwd(), 'seeder');
     const files = ['world.sql'];
-    
+
     for (const file of files) {
       console.log(`Seeding ${file}...`);
       await processLargeSqlFile(dataSource, path.join(seedDir, file));
       console.log(`✓ ${file} seeded`);
     }
-    
+
     console.log('Database seeded successfully!');
   } catch (error) {
     console.error('Seeder error:', error);
@@ -48,21 +47,21 @@ async function processLargeSqlFile(dataSource: DataSource, filePath: string) {
   const fileStream = fs.createReadStream(filePath);
   const rl = readline.createInterface({
     input: fileStream,
-    crlfDelay: Infinity
+    crlfDelay: Infinity,
   });
 
   let currentQuery = '';
 
   for await (const line of rl) {
     const trimmedLine = line.trim();
-    
+
     // Skip comments and empty lines
     if (trimmedLine.startsWith('--') || trimmedLine === '') {
       continue;
     }
-    
+
     currentQuery += line + '\n';
-    
+
     // Execute when we have a complete query
     if (trimmedLine.endsWith(';')) {
       try {

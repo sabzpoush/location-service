@@ -58,7 +58,9 @@ export class Country {
   @JoinColumn({ name: 'region_id' })
   regionRelation: Region;
 
-  @ManyToOne(() => SubRegion, (subregion) => subregion.countries, { nullable: true })
+  @ManyToOne(() => SubRegion, (subregion) => subregion.countries, {
+    nullable: true,
+  })
   @JoinColumn({ name: 'subregion_id' })
   subregionRelation: SubRegion;
 

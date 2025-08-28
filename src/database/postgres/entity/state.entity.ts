@@ -81,10 +81,10 @@ export class State {
   @OneToMany(() => City, (city) => city.state)
   cities: City[];
 
-//   // Self-referencing relationship for parent state
-//   @ManyToOne(() => State, (state) => state.children, { nullable: true })
-//   @JoinColumn({ name: 'parent_id' })
-//   parent: State;
+  //   // Self-referencing relationship for parent state
+  //   @ManyToOne(() => State, (state) => state.children, { nullable: true })
+  //   @JoinColumn({ name: 'parent_id' })
+  //   parent: State;
 
   // Inverse relation for children states
   // @OneToMany(() => State, (state) => state.parent)
