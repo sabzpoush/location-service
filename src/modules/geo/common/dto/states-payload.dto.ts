@@ -1,7 +1,7 @@
-import { IsNotEmpty, IsNumber } from "class-validator";
+import { IsNotEmpty, IsNumber } from 'class-validator';
 
 export class StatePayloadDto {
-    @IsNumber()
-    @IsNotEmpty()
-    countryId: number;
+  @IsNumber()
+  @IsNotEmpty()
+  countryId: number;
 }
