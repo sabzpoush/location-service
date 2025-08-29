@@ -10,7 +10,7 @@ export class GeoController {
 
   @MessagePattern('get-countries')
   async getCountries() {
-
+    return this.geoService.getCountries();
   }
   @MessagePattern('get-states')
   async getStates(@Payload() statePayload: StatePayloadDto) {
