@@ -24,8 +24,8 @@ export class City {
   @Column({ name: 'state_code', type: 'varchar', length: 255, nullable: false })
   stateCode: string;
 
-  @Column({ name: 'country_id', type: 'bigint', nullable: false })
-  countryId: number;
+  @Column({ name: 'country_id', type: 'bigint', nullable: true })
+  countryId: number | null;
 
   @Column({ name: 'country_code', type: 'char', length: 2, nullable: false })
   countryCode: string;

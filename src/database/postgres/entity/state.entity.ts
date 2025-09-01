@@ -19,8 +19,8 @@ export class State {
   @Column({ type: 'varchar', length: 255, nullable: false })
   name: string;
 
-  @Column({ name: 'country_id', type: 'bigint', nullable: false })
-  countryId: number;
+  @Column({ name: 'country_id', type: 'bigint', nullable: true })
+  countryId: number | null;
 
   @Column({ name: 'country_code', type: 'char', length: 2, nullable: false })
   countryCode: string;

@@ -39,9 +39,9 @@ export class SubRegion {
   @Column({
     name: 'region_id',
     type: 'bigint',
-    nullable: false,
+    nullable: true,
   })
-  regionId: number;
+  regionId: number | null;
 
   @CreateDateColumn({
     name: 'created_at',
