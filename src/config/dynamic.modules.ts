@@ -15,7 +15,7 @@ export const dynamicModules = [
         username: configService.get<string>('POSTGRESQL_USERNAME'),
         password: configService.get<string>('POSTGRESQL_PASSWORD'),
         database: configService.get<string>('POSTGRESQL_DATABASE'),
-        entities: [],
+        entities: ['dist/database/postgres/entity/*.entity{.ts,.js}'],
         synchronize: false,
       };
     },

@@ -3,6 +3,6 @@ import { dynamicModules } from './config/dynamic.modules';
 import { staticModules } from './config/static.modules';
 
 @Module({
-  imports: [...dynamicModules, ...staticModules],
+  imports: [...staticModules, ...dynamicModules],
 })
 export class AppModule {}
