@@ -4,6 +4,8 @@ import { CountryRepository } from 'src/database/postgres/repository/country.repo
 import { StateRepository } from 'src/database/postgres/repository/state.repository';
 import { StatePayloadDto } from './common/dto/states-payload.dto';
 import { CitiesPayloadDto } from './common/dto/cities-payload.dto';
+import { DataSource } from 'typeorm';
+import { Country } from 'src/database/postgres/entity/country.entity';
 
 @Injectable()
 export class GeoService {
@@ -14,7 +16,8 @@ export class GeoService {
   ) {}
 
   async getCountries() {
-    return await this.countryRepository.find();
+    const country = await this.countryRepository.findCountry();
+    return country;
   }
 
   async getStates(statePayload: StatePayloadDto) {
