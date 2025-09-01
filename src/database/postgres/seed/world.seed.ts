@@ -25,19 +25,19 @@ async function runSeed() {
 
   try {
     await dataSource.initialize();
-    
+
     // Get queryRunner for better transaction control
     const queryRunner = dataSource.createQueryRunner();
     await queryRunner.connect();
-    
+
     try {
       await queryRunner.startTransaction();
-      
+
       // Clear database first
       console.log('Clearing existing tables...');
       await clearDatabase(queryRunner);
       console.log('✓ Database cleared');
-      
+
       // Then seed with SQL files
       const seedDir = path.join(process.cwd(), 'seeder');
       const files = ['world.sql'];
@@ -47,17 +47,15 @@ async function runSeed() {
         await processLargeSqlFile(queryRunner, path.join(seedDir, file));
         console.log(`✓ ${file} seeded`);
       }
-      
+
       await queryRunner.commitTransaction();
       console.log('Database seeded successfully!');
-      
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;
     } finally {
       await queryRunner.release();
     }
-
   } catch (error) {
     console.error('Seeder error:', error);
   } finally {
