@@ -17,8 +17,8 @@ const dataSource = new DataSource({
   port: Number(POSTGRESQL_PORT),
   host: POSTGRESQL_HOST,
   synchronize: false,
-  entities: ['dist/database/postgres/type-orm/entity/*.entity{.ts,.js}'],
-  migrations: ['dist/database/postgres/type-orm/migration/*{.ts,.js}'],
+  entities: ['dist/database/postgres/entity/*.entity{.ts,.js}'],
+  migrations: ['dist/database/postgres/migration/*{.ts,.js}'],
 });
 
 export default dataSource;
