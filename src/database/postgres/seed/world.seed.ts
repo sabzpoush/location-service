@@ -25,17 +25,39 @@ async function runSeed() {
 
   try {
     await dataSource.initialize();
+    
+    // Get queryRunner for better transaction control
+    const queryRunner = dataSource.createQueryRunner();
+    await queryRunner.connect();
+    
+    try {
+      await queryRunner.startTransaction();
+      
+      // Clear database first
+      console.log('Clearing existing tables...');
+      await clearDatabase(queryRunner);
+      console.log('✓ Database cleared');
+      
+      // Then seed with SQL files
+      const seedDir = path.join(process.cwd(), 'seeder');
+      const files = ['world.sql'];
 
-    const seedDir = path.join(process.cwd(), 'seeder');
-    const files = ['world.sql'];
-
-    for (const file of files) {
-      console.log(`Seeding ${file}...`);
-      await processLargeSqlFile(dataSource, path.join(seedDir, file));
-      console.log(`✓ ${file} seeded`);
+      for (const file of files) {
+        console.log(`Seeding ${file}...`);
+        await processLargeSqlFile(queryRunner, path.join(seedDir, file));
+        console.log(`✓ ${file} seeded`);
+      }
+      
+      await queryRunner.commitTransaction();
+      console.log('Database seeded successfully!');
+      
+    } catch (error) {
+      await queryRunner.rollbackTransaction();
+      throw error;
+    } finally {
+      await queryRunner.release();
     }
 
-    console.log('Database seeded successfully!');
   } catch (error) {
     console.error('Seeder error:', error);
   } finally {
@@ -43,7 +65,16 @@ async function runSeed() {
   }
 }
 
-async function processLargeSqlFile(dataSource: DataSource, filePath: string) {
+async function clearDatabase(queryRunner: any) {
+  // Drop tables in correct order (child tables first to avoid constraint issues)
+  await queryRunner.query('DROP TABLE IF EXISTS cities CASCADE');
+  await queryRunner.query('DROP TABLE IF EXISTS states CASCADE');
+  await queryRunner.query('DROP TABLE IF EXISTS countries CASCADE');
+  await queryRunner.query('DROP TABLE IF EXISTS subregions CASCADE');
+  await queryRunner.query('DROP TABLE IF EXISTS regions CASCADE');
+}
+
+async function processLargeSqlFile(queryRunner: any, filePath: string) {
   const fileStream = fs.createReadStream(filePath);
   const rl = readline.createInterface({
     input: fileStream,
@@ -65,9 +96,10 @@ async function processLargeSqlFile(dataSource: DataSource, filePath: string) {
     // Execute when we have a complete query
     if (trimmedLine.endsWith(';')) {
       try {
-        await dataSource.query(currentQuery);
+        await queryRunner.query(currentQuery);
       } catch (error) {
         console.warn('Query error:', error.message);
+        // Continue with next query even if one fails
       }
       currentQuery = '';
     }
