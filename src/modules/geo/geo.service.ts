@@ -16,7 +16,7 @@ export class GeoService {
   ) {}
 
   async getCountries() {
-    const country = await this.countryRepository.find();
+    const country = await this.countryRepository.getAllCountries();
     return country;
   }
 
