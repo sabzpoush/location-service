@@ -14,6 +14,7 @@ export class StateRepository extends Repository<State> {
       select: [
         'id',
         'name',
+        'timezone',
         'countryId',
         'latitude',
         'longitude',

@@ -23,6 +23,9 @@ export class CountryRepository extends Repository<Country> {
         'native',
         'longitude',
         'latitude',
+        'currency',
+        'currency_name',
+        'currency_symbol',
       ],
     });
   }
