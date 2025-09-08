@@ -22,11 +22,11 @@ export class GeoService {
 
   async getStates(statePayload: StatePayloadDto) {
     const { countryId } = statePayload;
-    return await this.stateRepository.find({ where: { countryId } });
+    return await this.stateRepository.getAllStates(countryId);
   }
 
   async getCities(citiesPayload: CitiesPayloadDto) {
     const { stateId } = citiesPayload;
-    return await this.cityRepository.find({ where: { stateId } });
+    return await this.cityRepository.getAllCities(stateId);
   }
 }
