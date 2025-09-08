@@ -9,6 +9,21 @@ export class CountryRepository extends Repository<Country> {
   }
 
   async getAllCountries(): Promise<Country[]> {
-    return this.find({select:['id', 'name', 'iso2', 'iso3', 'phonecode', 'translations', 'timezones', 'emoji', 'nationality', 'native', 'longitude', 'latitude']});
+    return this.find({
+      select: [
+        'id',
+        'name',
+        'iso2',
+        'iso3',
+        'phonecode',
+        'translations',
+        'timezones',
+        'emoji',
+        'nationality',
+        'native',
+        'longitude',
+        'latitude',
+      ],
+    });
   }
 }
