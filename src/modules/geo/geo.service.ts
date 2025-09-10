@@ -6,6 +6,7 @@ import { StatePayloadDto } from './common/dto/states-payload.dto';
 import { CitiesPayloadDto } from './common/dto/cities-payload.dto';
 import { DataSource } from 'typeorm';
 import { Country } from 'src/database/postgres/entity/country.entity';
+import { PaginateDto } from 'src/common/dto/paginate.dto';
 
 @Injectable()
 export class GeoService {
@@ -15,18 +16,15 @@ export class GeoService {
     private readonly cityRepository: CityRepository,
   ) {}
 
-  async getCountries() {
-    const country = await this.countryRepository.getAllCountries();
-    return country;
+  async getCountries(countryPayload: PaginateDto) {
+    return await this.countryRepository.getAllCountries(countryPayload);
   }
 
   async getStates(statePayload: StatePayloadDto) {
-    const { countryId } = statePayload;
-    return await this.stateRepository.getAllStates(countryId);
+    return await this.stateRepository.getAllStates(statePayload);
   }
 
   async getCities(citiesPayload: CitiesPayloadDto) {
-    const { stateId } = citiesPayload;
-    return await this.cityRepository.getAllCities(stateId);
+    return await this.cityRepository.getAllCities(citiesPayload);
   }
 }
