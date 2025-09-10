@@ -9,44 +9,40 @@ export class StateRepository extends Repository<State> {
     super(State, dataSource.createEntityManager());
   }
 
-async getAllStates(statePayload: StatePayloadDto): Promise<{
-  data: State[];
-  total: number;
-}> {
-  const { countryId, page = 1, limit = 10, searchKey } = statePayload;
+  async getAllStates(statePayload: StatePayloadDto): Promise<{
+    data: State[];
+    total: number;
+  }> {
+    const { countryId, page = 1, limit = 10, searchKey } = statePayload;
 
-  const query = this.createQueryBuilder('state')
-    .select([
-      'state.id',
-      'state.name',
-      'state.timezone',
-      'state.countryId',
-      'state.latitude',
-      'state.longitude',
-      'state.iso2',
-      'state.native',
-    ])
-    // .where('state.countryId = :country_id', { countryId });
-
-
+    const query = this.createQueryBuilder('state')
+      .where('state.countryId = :countryId', { countryId })
+      .select([
+        'state.id',
+        'state.country',
+        'state.name',
+        'state.timezone',
+        'state.countryId',
+        'state.latitude',
+        'state.longitude',
+        'state.iso2',
+        'state.native',
+      ]);
 
     // query.where('state.countryId = :countryId', { countryId });
-  // 🔍 Add search filter
-  if (searchKey) {
-    query.andWhere(
-      '(state.name ILIKE :search OR state.iso2 ILIKE :search)',
-      { search: `%${searchKey}%` },
-    );
+    // 🔍 Add search filter
+    if (searchKey) {
+      query.andWhere('(state.name ILIKE :search OR state.iso2 ILIKE :search)', {
+        search: `%${searchKey}%`,
+      });
+    }
+
+    // 📄 Pagination
+    query.skip((page - 1) * limit).take(limit);
+
+    // ✅ Execute query
+    const [data, total] = await query.getManyAndCount();
+
+    return { data, total };
   }
-
-  // 📄 Pagination
-  query.skip((page - 1) * limit).take(limit);
-
-  // ✅ Execute query
-  const [data, total] = await query.getManyAndCount();
-
-  return { data, total };
-}
-
-
 }

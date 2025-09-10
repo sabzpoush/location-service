@@ -9,14 +9,13 @@ export class CountryRepository extends Repository<Country> {
     super(Country, dataSource.createEntityManager());
   }
 
-async getAllCountries(countryPayload: PaginateDto): Promise<{
-  data: Country[];
-  total: number;
-}> {
-  const { page = 1, limit = 10, searchKey } = countryPayload;
+  async getAllCountries(countryPayload: PaginateDto): Promise<{
+    data: Country[];
+    total: number;
+  }> {
+    const { page = 1, limit = 10, searchKey } = countryPayload;
 
-  const query = this.createQueryBuilder('country')
-    .select([
+    const query = this.createQueryBuilder('country').select([
       'country.id',
       'country.name',
       'country.iso2',
@@ -34,23 +33,22 @@ async getAllCountries(countryPayload: PaginateDto): Promise<{
       'country.currency_symbol',
     ]);
 
-  // 🔍 Add search filter
-  if (searchKey) {
-    query.andWhere(
-      '(country.name ILIKE :search OR country.nationality ILIKE :search OR country.native ILIKE :search)',
-      { search: `%${searchKey}%` },
-    );
+    // 🔍 Add search filter
+    if (searchKey) {
+      query.andWhere(
+        '(country.name ILIKE :search OR country.nationality ILIKE :search OR country.native ILIKE :search)',
+        { search: `%${searchKey}%` },
+      );
+    }
+
+    // 📄 Add pagination
+    query.skip((page - 1) * limit).take(limit);
+
+    // ✅ Execute query
+    const [data, total] = await query.getManyAndCount();
+    return {
+      data,
+      total,
+    };
   }
-
-  // 📄 Add pagination
-  query.skip((page - 1) * limit).take(limit);
-
-  // ✅ Execute query
-  const [data, total] = await query.getManyAndCount();
-  return {
-    data, 
-    total,
-  }
-}
-
 }
